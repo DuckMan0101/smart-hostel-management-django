@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resident Admission - GenZers Boys Hostel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 750px; margin: auto; background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { text-align: center; margin-bottom: 5px; }
+        .subtitle { text-align: center; color: #555; font-size: 14px; margin-bottom: 20px; }
+        label { font-weight: bold; display: block; margin-top: 12px; }
+        input, select, textarea { width: 100%; padding: 8px; margin-top: 4px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        input[type="checkbox"] { width: auto; }
+        .terms { background: #fafafa; border: 1px solid #ddd; padding: 12px; margin-top: 15px; font-size: 13px; border-radius: 4px; }
+        .terms ol { padding-left: 18px; margin: 6px 0; }
+        .btn { background: #2c3e50; color: #fff; border: none; padding: 12px 20px; margin-top: 18px; width: 100%; border-radius: 4px; font-size: 16px; cursor: pointer; }
+        .btn:hover { background: #1a252f; }
+        .success { background: #d4edda; color: #155724; padding: 10px; border-radius: 4px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>GenZers Boys Hostel</h1>
+    <p class="subtitle">Sri Krishna Nagar, Kidwai Puri, Near Income Tax Golambar, Patna - 800001 | Admission & Membership Form</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="success">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div class="terms">
+            <strong>Terms and Conditions:</strong>
+            <ol>
+                <li>Fees once deposited will not be returned in any circumstances.</li>
+                <li>Guardian night stay is not allowed.</li>
+                <li>Security money will be adjustable in nature.</li>
+                <li>Hostel closing time is 10 PM.</li>
+                <li>In case of damage to any hostel amenities, a fine will be charged accordingly.</li>
+                <li>The hostel will not be responsible for security if the resident violates prescribed norms.</li>
+                <li>Hostel fee should be paid within the 5th day of completion of the respective month, otherwise a fine of Rs. 50/day applies.</li>
+                <li>All fines will be deducted from the security amount.</li>
+                <li>For any cash up to ₹1,000, permission from parents is required.</li>
+                <li>Keep your room and surroundings clean.</li>
+                <li>All boys sharing a room are responsible for any damaged or stolen items.</li>
+                <li>No discount is given for leaves during Holi, Dussehra, Diwali, and Chhath Puja.</li>
+            </ol>
+        </div>
+
+        <button type="submit" class="btn">Submit Admission Form</button>
+    </form>
+</div>
+</body>
+</html>

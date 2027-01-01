@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Money Receipt #{{ receipt.receipt_no }} - GenZers Boys Hostel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; padding: 30px; }
+        .slip { max-width: 720px; margin: auto; background: #fff; border: 2px solid #222; padding: 25px 30px; }
+        .top-row { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; }
+        .title-box { text-align: center; margin: 10px 0 20px; }
+        .tag { display: inline-block; background: #222; color: #fff; padding: 3px 12px; font-size: 12px; letter-spacing: 1px; margin-bottom: 6px; }
+        .title-box h1 { margin: 0; font-size: 28px; }
+        .title-box p { margin: 3px 0 0; font-size: 13px; }
+        .meta { display: flex; justify-content: space-between; font-size: 15px; margin-bottom: 18px; }
+        .field { margin: 14px 0; font-size: 15px; border-bottom: 1px dotted #444; padding-bottom: 4px; }
+        .footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 40px; font-size: 13px; }
+        .note { border: 1px solid #222; padding: 6px 10px; font-size: 11px; max-width: 240px; text-align: center; }
+        .print-btn { display: block; margin: 20px auto; padding: 10px 24px; background: #2c3e50; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 15px; }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .print-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="slip">
+    <div class="top-row">
+        <span><strong>Mob.:</strong> 9234450356</span>
+        <span></span>
+    </div>
+    <div class="title-box">
+        <div class="tag">MONEY RECEIPT</div>
+        <h1>GenZers Boy's Hostel</h1>
+        <p>Boring Road / S.K. Nagar, Patna - 800001</p>
+    </div>
+
+    <div class="meta">
+        <span><strong>No.</strong> {{ receipt.receipt_no }}</span>
+        <span><strong>Date:</strong> {{ receipt.date|date:"d M Y" }}</span>
+    </div>
+
+    <div class="field"><strong>Name of the Candidate:</strong> {{ receipt.resident.name }}</div>
+    <div class="field"><strong>Guardian's Name:</strong> {{ receipt.guardian_name }}</div>
+    <div class="field"><strong>For the Month of:</strong> {{ receipt.for_month }}</div>
+    <div class="field"><strong>Amount:</strong> ₹{{ receipt.amount|floatformat:0 }}</div>
+    <div class="field"><strong>In words:</strong> {{ receipt.amount_in_words }}</div>
+
+    <div class="footer">
+        <div>Sign. of the Candidate</div>
+        <div class="note"><strong>Note:</strong> The Hostel Fee is not refundable or transferable in any case.</div>
+        <div>Sign. of the Administrative</div>
+    </div>
+</div>
+
+<button class="print-btn" onclick="window.print()">Print Receipt</button>
+</body>
+</html>

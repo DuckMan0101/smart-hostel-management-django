@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - GenZers Boys Hostel</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 1000px; margin: auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .btn { background: #2c3e50; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 4px; font-size: 14px; }
+        .btn:hover { background: #1a252f; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .card { background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        .card h3 { margin: 0; font-size: 13px; color: #666; }
+        .card p { margin: 8px 0 0; font-size: 22px; font-weight: bold; color: #2c3e50; }
+        table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { background: #2c3e50; color: #fff; }
+        .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .paid { background: #d4edda; color: #155724; }
+        .pending { background: #fff3cd; color: #856404; }
+        .overdue { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div>
+            <h1 style="margin:0;">GenZers Boys Hostel</h1>
+            <small style="color:#555;">Smart Hostel Management Dashboard</small>
+        </div>
+        <div>
+            <a href="{% url 'admission' %}" class="btn">+ New Admission</a>
+            <a href="/admin/" class="btn" style="background:#34495e; margin-left:8px;">Admin Panel</a>
+        </div>
+    </div>
+
+    <div class="kpi-grid">
+        <div class="card"><h3>Occupancy</h3><p>{{ occupied_beds }} / {{ total_beds }} Beds</p></div>
+        <div class="card"><h3>Rent Collected</h3><p>₹{{ total_collected|floatformat:0 }}</p></div>
+        <div class="card"><h3>Pending Dues</h3><p>₹{{ total_pending|floatformat:0 }}</p></div>
+        <div class="card"><h3>Total Expenses</h3><p>₹{{ total_expenses|floatformat:0 }}</p></div>
+        <div class="card"><h3>Net Profit</h3><p>₹{{ net_profit|floatformat:0 }}</p></div>
+    </div>
+
+    <h2>Residents</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Room</th>
+                <th>Phone</th>
+                <th>Rent Due</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Receipts</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in residents %}
+            <tr>
+                <td>{{ r.name }}</td>
+                <td>{{ r.room.room_no|default:"N/A" }}</td>
+                <td>{{ r.phone }}</td>
+                <td>₹{{ r.rent_due|floatformat:0 }}</td>
+                <td>₹{{ r.amount_paid|floatformat:0 }}</td>
+                <td>₹{{ r.balance|floatformat:0 }}</td>
+                <td><span class="badge {{ r.status|lower }}">{{ r.status }}</span></td>
+                <td>
+                    {% for rec in r.receipts.all %}
+                        <a href="{% url 'receipt' rec.receipt_no %}" target="_blank">#{{ rec.receipt_no }}</a>{% if not forloop.last %}, {% endif %}
+                    {% empty %}
+                        —
+                    {% endfor %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="8" style="text-align:center; color:#777;">No residents yet. Click "+ New Admission" to add one!</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
